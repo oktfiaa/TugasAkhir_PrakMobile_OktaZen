@@ -11,7 +11,6 @@ import '../models/profile.dart';
 import '../models/review.dart';
 import '../models/seed_data.dart';
 import '../models/course_feedback.dart';
-import 'hive_service.dart';
 
 class SupabaseService {
   SupabaseService._() {
@@ -337,7 +336,6 @@ class SupabaseService {
           prefs.getString('foodie_active_border_global') ??
           prefs.getString('foodie_active_border_guest') ??
           prefs.getString('foodie_active_border_guest_mhs') ??
-          HiveService.instance.getActiveBorderId(keyUid) ??
           currentUser?.userMetadata?['foodie_active_border_id']?.toString();
       localSavedPoints = prefs.getInt('foodie_points_$keyUid');
       isAvatarDeleted = prefs.getBool('foodie_avatar_deleted_$keyUid') ?? false;
