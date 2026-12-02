@@ -31,26 +31,18 @@ class UserAiProfile {
 
   /// Cek apakah profil sudah cukup lengkap untuk menghasilkan rekomendasi AI
   bool get isCompleted =>
-      (gender?.isNotEmpty ?? false) &&
-      (age ?? 0) > 0 &&
-      (occupation?.isNotEmpty ?? false) &&
-      (monthlyIncome?.isNotEmpty ?? false) &&
-      (housingType?.isNotEmpty ?? false) &&
       favoriteTastes.isNotEmpty &&
       (mealBudget?.isNotEmpty ?? false);
 
   /// Menghitung persentase kelengkapan profil (0 - 100%)
   int get completionPercentage {
     final fields = [
-      gender?.isNotEmpty == true,
-      (age ?? 0) > 0,
       occupation?.isNotEmpty == true,
-      monthlyIncome?.isNotEmpty == true,
-      housingType?.isNotEmpty == true,
       address?.trim().isNotEmpty == true,
       favoriteTastes.isNotEmpty,
       preferredPlaces.isNotEmpty,
       mealBudget?.isNotEmpty == true,
+      dietaryPreference?.isNotEmpty == true,
     ];
     final filled = fields.where((b) => b).length;
     return ((filled / fields.length) * 100).round();

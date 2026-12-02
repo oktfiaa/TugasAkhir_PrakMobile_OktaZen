@@ -14,7 +14,6 @@ import '../services/supabase_service.dart';
 import '../services/hive_service.dart';
 import '../services/location_service.dart';
 import '../widgets/restaurant_image.dart';
-import 'ai_profile_page.dart';
 import 'notifications_page.dart';
 
 /// Tab "Home": sapaan, Curated Shake, GPS widget, rekomendasi AI, kategori, dan Rekomendasi Terdekat (LBS).
@@ -23,6 +22,9 @@ class HomeTab extends StatefulWidget {
 
   /// Pindah ke tab Explore (dipakai "Lihat semua").
   final VoidCallback? onSeeAll;
+
+  /// Pindah ke tab Profil untuk mengatur preferensi selera.
+  final VoidCallback? onOpenProfile;
 
   /// Tap kategori → pindah ke Explore dengan filter kategori.
   final void Function(String category)? onCategorySelected;
@@ -37,6 +39,7 @@ class HomeTab extends StatefulWidget {
     super.key,
     required this.name,
     this.onSeeAll,
+    this.onOpenProfile,
     this.onCategorySelected,
     this.onOpenRestaurant,
     this.onLocationFetched,
@@ -60,8 +63,6 @@ class _CategoryItem {
 
 class _HomeTabState extends State<HomeTab> {
   final _svc = SupabaseService.instance;
-  final _pageCtrl = PageController(viewportFraction: 0.9);
-  final _aiPageCtrl = PageController(viewportFraction: 0.88);
 
   static const List<_CategoryItem> _categoryItems = [
     _CategoryItem(
@@ -108,8 +109,6 @@ class _HomeTabState extends State<HomeTab> {
   List<AiRecommendationResult> _aiPicks = []; // Rekomendasi personal AI
   UserAiProfile? _aiProfile;
   bool _loading = true;
-  int _page = 0;
-  int _aiPage = 0;
   StreamSubscription<void>? _profileSub;
 
   @override
@@ -180,8 +179,6 @@ class _HomeTabState extends State<HomeTab> {
       _onAiProfileUpdated,
     );
     _profileSub?.cancel();
-    _pageCtrl.dispose();
-    _aiPageCtrl.dispose();
     super.dispose();
   }
 
@@ -329,8 +326,7 @@ class _HomeTabState extends State<HomeTab> {
               const SizedBox(height: 18),
               _categoryRow(),
               const SizedBox(height: 18),
-              _bannerCard(),
-              const SizedBox(height: 22),
+              _aiRecommendationSection(),
               Row(
                 children: [
                   const Expanded(
@@ -869,164 +865,104 @@ class _HomeTabState extends State<HomeTab> {
     );
   }
 
-  // ---------- Rekomendasi Cerdas AI (Smart Match) ----------
+  // ---------- Rekomendasi Sesuai Selera ----------
   Widget _aiRecommendationSection() {
     final aiProf = _aiProfile;
     final isComplete = aiProf != null && aiProf.isCompleted;
 
-    if (!isComplete) {
-      return _aiActivationBanner();
+    if (!isComplete || _aiPicks.isEmpty) {
+      return Padding(
+        padding: const EdgeInsets.only(bottom: 22),
+        child: _tasteInviteCard(),
+      );
     }
 
-    if (_aiPicks.isEmpty) {
-      return const SizedBox.shrink();
-    }
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-            Container(
-              padding: const EdgeInsets.all(7),
-              decoration: BoxDecoration(
-                color: AppColors.orange,
-                borderRadius: BorderRadius.circular(10),
-              ),
-              child: const Icon(
-                Icons.tune_rounded,
-                color: Colors.white,
-                size: 16,
-              ),
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 22),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text('Rekomendasi Untukmu', style: AppText.display(20)),
+          const SizedBox(height: 2),
+          const Text(
+            'Sesuai dengan preferensi rasa, budget, dan lokasimu',
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: TextStyle(
+              fontSize: 11.5,
+              fontWeight: FontWeight.w500,
+              color: AppColors.textMuted,
             ),
-            const SizedBox(width: 10),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text('Rekomendasi Untukmu', style: AppText.display(20)),
-                  Text(
-                    'Sesuai dengan preferensi rasa, budget, dan lokasimu',
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
-                      fontSize: 11,
-                      fontWeight: FontWeight.w500,
-                      color: AppColors.textMuted,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            GestureDetector(
-              onTap: () => Navigator.of(
-                context,
-              ).push(MaterialPageRoute(builder: (_) => const AiProfilePage())),
-              child: Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 10,
-                  vertical: 5,
-                ),
-                decoration: BoxDecoration(
-                  color: AppColors.tint(AppColors.orange, 0.12),
-                  borderRadius: BorderRadius.circular(10),
-                ),
-                child: const Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Icon(Icons.tune_rounded, size: 12, color: AppColors.orange),
-                    SizedBox(width: 4),
-                    Text(
-                      'Ubah Preferensi',
-                      style: TextStyle(
-                        fontSize: 11,
-                        fontWeight: FontWeight.w800,
-                        color: AppColors.orange,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ],
-        ),
-        const SizedBox(height: 12),
-        _aiCarousel(),
-      ],
+          ),
+          const SizedBox(height: 12),
+          _aiCarousel(),
+        ],
+      ),
     );
   }
 
-  Widget _aiActivationBanner() {
+  Widget _tasteInviteCard() {
     return GestureDetector(
-      onTap: () => Navigator.of(
-        context,
-      ).push(MaterialPageRoute(builder: (_) => const AiProfilePage())),
+      onTap: () => widget.onOpenProfile?.call(),
       child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
+        width: double.infinity,
+        padding: const EdgeInsets.all(20),
         decoration: BoxDecoration(
-          color: HomeColors.restoCardBackground,
-          borderRadius: BorderRadius.circular(18),
-          border: Border.all(color: AppColors.line.withValues(alpha: 0.6)),
+          color: AppColors.greenDark,
+          borderRadius: BorderRadius.circular(24),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withValues(alpha: 0.04),
-              blurRadius: 10,
-              offset: const Offset(0, 4),
+              color: AppColors.greenDark.withValues(alpha: 0.25),
+              blurRadius: 14,
+              offset: const Offset(0, 6),
             ),
           ],
         ),
-        child: Row(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Container(
-              width: 42,
-              height: 42,
-              decoration: BoxDecoration(
-                color: AppColors.tint(AppColors.orange, 0.12),
-                borderRadius: BorderRadius.circular(12),
-              ),
-              child: const Icon(
-                Icons.tune_rounded,
-                color: AppColors.orange,
-                size: 20,
+            const Text(
+              'Ayo atur seleramu!',
+              style: TextStyle(
+                fontSize: 19,
+                fontWeight: FontWeight.w900,
+                color: Colors.white,
+                height: 1.15,
               ),
             ),
-            const SizedBox(width: 12),
-            const Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    'Rekomendasi Sesuai Selera',
-                    style: TextStyle(
-                      fontSize: 13.5,
-                      fontWeight: FontWeight.w800,
-                      color: AppColors.charcoal,
-                    ),
-                  ),
-                  SizedBox(height: 2),
-                  Text(
-                    'Atur preferensi rasa & budget makanmu',
-                    style: TextStyle(
-                      fontSize: 11,
-                      color: AppColors.textMuted,
-                    ),
+            const SizedBox(height: 5),
+            Text(
+              'Atur preferensi rasa & budget di Profil agar rekomendasi lebih pas',
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                fontSize: 12,
+                color: Colors.white.withValues(alpha: 0.82),
+                height: 1.35,
+              ),
+            ),
+            const SizedBox(height: 14),
+            Container(
+              padding: const EdgeInsets.symmetric(
+                horizontal: 14,
+                vertical: 7,
+              ),
+              decoration: BoxDecoration(
+                color: AppColors.orange,
+                borderRadius: BorderRadius.circular(16),
+                boxShadow: [
+                  BoxShadow(
+                    color: AppColors.orange.withValues(alpha: 0.35),
+                    blurRadius: 6,
+                    offset: const Offset(0, 2),
                   ),
                 ],
               ),
-            ),
-            const SizedBox(width: 8),
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
-              decoration: BoxDecoration(
-                color: AppColors.orange,
-                borderRadius: BorderRadius.circular(10),
-              ),
               child: const Text(
-                'Atur',
+                'Ke Profil →',
                 style: TextStyle(
                   fontSize: 11.5,
-                  fontWeight: FontWeight.w700,
+                  fontWeight: FontWeight.w800,
                   color: Colors.white,
                 ),
               ),
@@ -1038,42 +974,18 @@ class _HomeTabState extends State<HomeTab> {
   }
 
   Widget _aiCarousel() {
-    return Column(
-      children: [
-        SizedBox(
-          height: 205,
-          child: PageView.builder(
-            controller: _aiPageCtrl,
-            padEnds: false,
-            physics: const BouncingScrollPhysics(),
-            itemCount: _aiPicks.length,
-            onPageChanged: (i) {
-              if (mounted) setState(() => _aiPage = i);
-            },
-            itemBuilder: (_, i) => Padding(
-              padding: const EdgeInsets.only(right: 12),
-              child: _aiCard(_aiPicks[i]),
-            ),
-          ),
+    return SizedBox(
+      height: 222,
+      child: ListView.separated(
+        scrollDirection: Axis.horizontal,
+        physics: const BouncingScrollPhysics(),
+        itemCount: _aiPicks.length,
+        separatorBuilder: (_, _) => const SizedBox(width: 14),
+        itemBuilder: (_, i) => SizedBox(
+          width: 172,
+          child: _aiCard(_aiPicks[i]),
         ),
-        const SizedBox(height: 10),
-        Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: List.generate(
-            _aiPicks.length,
-            (i) => AnimatedContainer(
-              duration: const Duration(milliseconds: 200),
-              margin: const EdgeInsets.symmetric(horizontal: 3),
-              width: i == _aiPage ? 18 : 6,
-              height: 6,
-              decoration: BoxDecoration(
-                color: i == _aiPage ? AppColors.orange : AppColors.line,
-                borderRadius: BorderRadius.circular(3),
-              ),
-            ),
-          ),
-        ),
-      ],
+      ),
     );
   }
 
@@ -1103,7 +1015,7 @@ class _HomeTabState extends State<HomeTab> {
             child: ClipRRect(
               borderRadius: BorderRadius.circular(22),
               child: SizedBox(
-                height: 135,
+                height: 145,
                 width: double.infinity,
                 child: Stack(
                   fit: StackFit.expand,

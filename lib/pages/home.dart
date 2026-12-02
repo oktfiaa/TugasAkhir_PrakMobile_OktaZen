@@ -18,13 +18,11 @@ import 'profile_tab.dart';
 class HomePage extends StatefulWidget {
   final String name;
   final bool fromRegister;
-  final bool biometricOn;
 
   const HomePage({
     super.key,
     required this.name,
     this.fromRegister = false,
-    this.biometricOn = false,
   });
 
   @override
@@ -112,6 +110,7 @@ class _HomePageState extends State<HomePage> {
             HomeTab(
               name: _currentName,
               onSeeAll: () => _select(1),
+              onOpenProfile: () => _select(3),
               onCategorySelected: _selectCategoryExplore,
               onOpenRestaurant: (r) => Navigator.of(context).push(
                 MaterialPageRoute(builder: (_) => DetailPage(restaurant: r)),
@@ -137,7 +136,6 @@ class _HomePageState extends State<HomePage> {
             ProfileTab(
               name: _currentName,
               fromRegister: widget.fromRegister,
-              biometricOn: widget.biometricOn,
               onBackToHome: () => _select(0),
               onNameChanged: (newName) {
                 setState(() {
