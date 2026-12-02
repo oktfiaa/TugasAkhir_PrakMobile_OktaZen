@@ -363,14 +363,19 @@ class _DetailPageState extends State<DetailPage> {
                   ),
                   sliver: SliverList(
                     delegate: SliverChildListDelegate([
+                      // Info Alamat, Harga & Deskripsi Restoran
                       _restaurantInfo(),
                       const SizedBox(height: 16),
+                      // Tombol Aksi Cepat (Favorit, Ingatkan, Ulas, Bagikan)
                       _quickActions(),
                       const SizedBox(height: 20),
+                      // Peta Lokasi & Rute Restoran
                       _mapPreviewSection(),
                       const SizedBox(height: 20),
+                      // Daftar Menu Makanan
                       _menuSection(),
                       const SizedBox(height: 20),
+                      // Daftar Ulasan Pengunjung
                       _reviewsSection(),
                     ]),
                   ),

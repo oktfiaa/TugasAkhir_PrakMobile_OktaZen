@@ -307,7 +307,6 @@ class _HomeTabState extends State<HomeTab> {
         : (wName.isNotEmpty)
         ? wName
         : 'Foodie';
-    final first = activeName.split(' ').first;
 
     return ColoredBox(
       color: AppColors.background,
@@ -322,10 +321,13 @@ class _HomeTabState extends State<HomeTab> {
           child: ListView(
             padding: const EdgeInsets.fromLTRB(20, 14, 20, 32),
             children: [
-              _header(first),
+              // Header Sapaan & Lonceng Notifikasi
+              _header(activeName),
               const SizedBox(height: 18),
+              // Daftar Kategori Kuliner
               _categoryRow(),
               const SizedBox(height: 18),
+              // Ajakan Atur Selera / Rekomendasi Personal
               _aiRecommendationSection(),
               Row(
                 children: [
@@ -353,9 +355,10 @@ class _HomeTabState extends State<HomeTab> {
                 ],
               ),
               const SizedBox(height: 14),
+              // Grid Daftar Kuliner Populer
               _popularRecipesGrid(),
               const SizedBox(height: 26),
-              // ── GPS / Lokasi Widget (Modul VI LBS) ──
+              // Widget Lokasi GPS Terkini
               _gpsWidget(),
             ],
           ),
@@ -365,7 +368,7 @@ class _HomeTabState extends State<HomeTab> {
   }
 
   // ---------- Header (Foto Profil + Teks Awal + Lonceng) ----------
-  Widget _header(String first) {
+  Widget _header(String displayName) {
     final avatarUrl = _profile?.avatarUrl;
 
     return Row(
@@ -412,7 +415,7 @@ class _HomeTabState extends State<HomeTab> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'Sugeng Rawuh, $first',
+                'Sugeng Rawuh, $displayName',
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: AppText.display(22),

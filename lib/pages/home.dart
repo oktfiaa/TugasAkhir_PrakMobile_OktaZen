@@ -155,6 +155,7 @@ class _HomePageState extends State<HomePage> {
           ),
         ],
       ),
+      // Bilah Navigasi Bawah (Home, Explore, Favorit, Profil)
       bottomNavigationBar: _BottomNav(
         index: _index,
         items: _items,

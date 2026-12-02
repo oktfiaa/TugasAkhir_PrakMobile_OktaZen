@@ -168,9 +168,13 @@ class _NotificationsPageState extends State<NotificationsPage> {
       body: PageBackground(
         child: Column(
           children: [
+            // Header & Tombol Kembali
             _header(),
+            // Kartu Uji Notifikasi
             _demoTestCard(),
+            // Filter Kategori Notifikasi
             _filterChips(),
+            // Daftar Notifikasi
             Expanded(
               child: list.isEmpty
                   ? _emptyView()

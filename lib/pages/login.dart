@@ -218,6 +218,7 @@ class _LoginPageState extends State<LoginPage> {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
+                      // Tombol Kembali
                       InkWell(
                         onTap: () {
                           if (Navigator.of(context).canPop()) {
@@ -240,6 +241,7 @@ class _LoginPageState extends State<LoginPage> {
                   const SizedBox(height: 28),
                   Center(child: Text('Masuk', style: AppText.display(26))),
                   const SizedBox(height: 24),
+                  // Input Email
                   AppTextField(
                     label: 'Email',
                     hint: 'nama@gmail.com',
@@ -250,6 +252,7 @@ class _LoginPageState extends State<LoginPage> {
                     validator: Validators.email,
                   ),
                   const SizedBox(height: 14),
+                  // Input Kata Sandi
                   AppTextField(
                     label: 'Kata Sandi',
                     hint: 'Masukkan kata sandi',
@@ -279,6 +282,7 @@ class _LoginPageState extends State<LoginPage> {
                         style: TextStyle(fontSize: 12, color: AppColors.textDark, fontWeight: FontWeight.w600),
                       ),
                       const Spacer(),
+                      // Tombol Lupa Kata Sandi
                       GestureDetector(
                         onTap: _openForgotPassword,
                         child: const Text(
@@ -289,6 +293,7 @@ class _LoginPageState extends State<LoginPage> {
                     ],
                   ),
                   const SizedBox(height: 22),
+                  // Tombol Masuk
                   PrimaryButton(label: 'Masuk', loading: _loading, onPressed: _submit),
                   const SizedBox(height: 22),
                   Center(
@@ -297,6 +302,7 @@ class _LoginPageState extends State<LoginPage> {
                       children: [
                         const Text('Belum punya akun? ',
                             style: TextStyle(fontSize: 12.5, color: AppColors.textMuted)),
+                        // Tombol Pindah ke Halaman Daftar
                         GestureDetector(
                           onTap: _toRegister,
                           child: const Text('Daftar',
