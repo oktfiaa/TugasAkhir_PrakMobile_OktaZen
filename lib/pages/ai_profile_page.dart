@@ -4,6 +4,7 @@ import '../models/user_ai_profile.dart';
 import '../props/app_colors.dart';
 import '../props/app_text.dart';
 import '../services/ai_recommendation_service.dart';
+import '../services/location_service.dart';
 
 /// Halaman form sederhana untuk mengatur preferensi & personalisasi kuliner.
 class AiProfilePage extends StatefulWidget {
@@ -29,6 +30,7 @@ class _AiProfilePageState extends State<AiProfilePage> {
 
   bool _loading = true;
   bool _saving = false;
+  bool _hasSavedProfile = false;
 
   static const _occupations = [
     'Mahasiswa / Pelajar',
@@ -85,6 +87,7 @@ class _AiProfilePageState extends State<AiProfilePage> {
   Future<void> _loadProfile() async {
     final p = await AiRecommendationService.instance.getProfile();
     if (p != null) {
+      _hasSavedProfile = p.isCompleted;
       _occupation = p.occupation;
       _addressCtrl.text = p.address ?? '';
       _mealBudget = p.mealBudget;
@@ -96,7 +99,51 @@ class _AiProfilePageState extends State<AiProfilePage> {
         ..clear()
         ..addAll(p.preferredPlaces);
     }
+
+    if (_addressCtrl.text.trim().isEmpty) {
+      final loc = LocationService.instance.currentLocation.value;
+      if (loc != null) {
+        final autoAddr = loc.address.trim().isNotEmpty ? loc.address : loc.city;
+        _addressCtrl.text = autoAddr;
+      }
+    }
+
     if (mounted) setState(() => _loading = false);
+  }
+
+  Future<void> _deleteProfile() async {
+    final confirm = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('Hapus Personalisasi?'),
+        content: const Text(
+          'Preferensi selera kamu akan dihapus dan rekomendasi di beranda akan kembali ke tampilan awal.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(false),
+            child: const Text('Batal'),
+          ),
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(true),
+            child: const Text('Hapus', style: TextStyle(color: AppColors.red)),
+          ),
+        ],
+      ),
+    );
+    if (confirm != true) return;
+
+    await AiRecommendationService.instance.clearProfile();
+    if (!mounted) return;
+    Navigator.of(context).pop(true);
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(
+        content: Text('Personalisasi selera telah dihapus.'),
+        backgroundColor: AppColors.charcoal,
+        behavior: SnackBarBehavior.floating,
+        duration: Duration(seconds: 2),
+      ),
+    );
   }
 
   Future<void> _save() async {
@@ -330,6 +377,29 @@ class _AiProfilePageState extends State<AiProfilePage> {
                             ),
                     ),
                   ),
+                  if (_hasSavedProfile) ...[
+                    const SizedBox(height: 12),
+                    SizedBox(
+                      height: 46,
+                      child: OutlinedButton(
+                        onPressed: _saving ? null : _deleteProfile,
+                        style: OutlinedButton.styleFrom(
+                          foregroundColor: AppColors.red,
+                          side: const BorderSide(color: AppColors.red),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(14),
+                          ),
+                        ),
+                        child: const Text(
+                          'Hapus Personalisasi',
+                          style: TextStyle(
+                            fontSize: 14,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
                 ],
               ),
             ),

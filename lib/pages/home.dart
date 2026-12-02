@@ -110,6 +110,7 @@ class _HomePageState extends State<HomePage> {
             HomeTab(
               name: _currentName,
               onSeeAll: () => _select(1),
+              onOpenProfile: () => _select(3),
               onCategorySelected: _selectCategoryExplore,
               onOpenRestaurant: (r) => Navigator.of(context).push(
                 MaterialPageRoute(builder: (_) => DetailPage(restaurant: r)),
