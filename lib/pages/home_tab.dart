@@ -15,6 +15,7 @@ import '../services/hive_service.dart';
 import '../services/location_service.dart';
 import '../widgets/restaurant_image.dart';
 import 'notifications_page.dart';
+import '../pages/ai_profile_page.dart';
 
 /// Tab "Home": sapaan, Curated Shake, GPS widget, rekomendasi AI, kategori, dan Rekomendasi Terdekat (LBS).
 class HomeTab extends StatefulWidget {
@@ -490,7 +491,9 @@ class _HomeTabState extends State<HomeTab> {
   Widget _bannerCard() {
     return GestureDetector(
       onTap: () => Navigator.of(context).push(
-        MaterialPageRoute(builder: (_) => const AiProfilePage()),
+        MaterialPageRoute(
+  builder: (_) => AiProfilePage(),
+),
       ),
       child: Container(
         height: 148,
