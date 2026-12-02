@@ -312,7 +312,7 @@ class _CourseHeaderBanner extends StatelessWidget {
           ),
           const SizedBox(height: 12),
           Text(
-            'Ruang berbagi kesan proses praktikum dan saran konstruktif untuk pengembangan modul & asisten praktikum mobile.',
+            'Ruang berbagi kesan dan pesan proses praktikum mobile.',
             style: TextStyle(fontSize: 12, height: 1.5, color: Colors.white.withValues(alpha: 0.85)),
           ),
         ],
