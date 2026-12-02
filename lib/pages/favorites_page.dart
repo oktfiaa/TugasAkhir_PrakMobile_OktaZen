@@ -92,6 +92,7 @@ class _FavoritesPageState extends State<FavoritesPage> {
     );
   }
 
+  // Header Halaman & Tombol Kembali
   Widget _header() {
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
@@ -145,6 +146,7 @@ class _FavoritesPageState extends State<FavoritesPage> {
     );
   }
 
+  // Daftar Restoran Favorit
   Widget _favoritesTab() {
     if (_favLoading) {
       return const Center(

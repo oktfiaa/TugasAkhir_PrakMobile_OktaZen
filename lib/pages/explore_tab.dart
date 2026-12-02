@@ -213,14 +213,19 @@ class _ExploreTabState extends State<ExploreTab> {
             keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
             padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
             children: [
+              // Header Halaman & Tombol Kembali
               _header(),
               const SizedBox(height: 14),
+              // Kolom Pencarian Kuliner
               _searchRow(),
               const SizedBox(height: 10),
+              // Info Jangkauan Wilayah
               _coverageInfo(),
               const SizedBox(height: 10),
+              // Filter Kategori & Urutan
               _filterChips(),
               const SizedBox(height: 14),
+              // Jumlah Hasil Pencarian
               _resultBar(),
               const SizedBox(height: 12),
               if (_loading)

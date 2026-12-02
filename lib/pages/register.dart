@@ -175,6 +175,7 @@ class _RegisterPageState extends State<RegisterPage> {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
+                        // Tombol Kembali
                         InkWell(
                           onTap: () => Navigator.of(context).maybePop(),
                           borderRadius: BorderRadius.circular(8),
@@ -195,6 +196,7 @@ class _RegisterPageState extends State<RegisterPage> {
                     child: Text('Daftar', style: AppText.display(26)),
                   ),
                   const SizedBox(height: 22),
+                  // Input Nama Lengkap
                   AppTextField(
                     label: 'Nama Lengkap',
                     hint: 'Masukkan nama Anda',
@@ -273,6 +275,7 @@ class _RegisterPageState extends State<RegisterPage> {
                     ],
                   ),
                   const SizedBox(height: 22),
+                  // Tombol Daftar
                   PrimaryButton(
                     label: 'Daftar',
                     loading: _loading,
@@ -290,6 +293,7 @@ class _RegisterPageState extends State<RegisterPage> {
                             color: AppColors.textMuted,
                           ),
                         ),
+                        // Tombol Pindah ke Halaman Masuk
                         GestureDetector(
                           onTap: _toLogin,
                           child: const Text(

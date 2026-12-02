@@ -308,7 +308,6 @@ class _HomeTabState extends State<HomeTab> {
         : (wName.isNotEmpty)
         ? wName
         : 'Foodie';
-    final first = activeName.split(' ').first;
 
     return ColoredBox(
       color: AppColors.background,
@@ -323,10 +322,16 @@ class _HomeTabState extends State<HomeTab> {
           child: ListView(
             padding: const EdgeInsets.fromLTRB(20, 14, 20, 32),
             children: [
-              _header(first),
+              // Header Sapaan & Lonceng Notifikasi
+              _header(activeName),
               const SizedBox(height: 18),
+              // Banner Atur Selera
+              _tasteInviteCard(),
+              const SizedBox(height: 18),
+              // Daftar Kategori Kuliner
               _categoryRow(),
-              const SizedBox(height: 18),
+              const SizedBox(height: 22),
+              // Rekomendasi Personal
               _aiRecommendationSection(),
               Row(
                 children: [
@@ -354,9 +359,10 @@ class _HomeTabState extends State<HomeTab> {
                 ],
               ),
               const SizedBox(height: 14),
+              // Grid Daftar Kuliner Populer
               _popularRecipesGrid(),
               const SizedBox(height: 26),
-              // ── GPS / Lokasi Widget (Modul VI LBS) ──
+              // Widget Lokasi GPS Terkini
               _gpsWidget(),
             ],
           ),
@@ -366,7 +372,7 @@ class _HomeTabState extends State<HomeTab> {
   }
 
   // ---------- Header (Foto Profil + Teks Awal + Lonceng) ----------
-  Widget _header(String first) {
+  Widget _header(String displayName) {
     final avatarUrl = _profile?.avatarUrl;
 
     return Row(
@@ -413,7 +419,7 @@ class _HomeTabState extends State<HomeTab> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'Sugeng Rawuh, $first',
+                'Sugeng Rawuh, $displayName',
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: AppText.display(22),
@@ -627,24 +633,7 @@ class _HomeTabState extends State<HomeTab> {
       ),
     );
   }
-  //               child: Image.network(
-  //                 'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=600&q=80',
-  //                 fit: BoxFit.cover,
-  //                 errorBuilder: (_, _, _) => Center(
-  //                   child: Icon(
-  //                     Icons.restaurant_rounded,
-  //                     size: 64,
-  //                     color: Colors.white.withValues(alpha: 0.2),
-  //                   ),
-  //                 ),
-  //               ),
-  //             ),
-  //           ),
-  //         ],
-  //       ),
-  //     ),
-  //   );
-  // }
+
 
   // ---------- Category Icons Row (100% Persis Gambar) ----------
   Widget _categoryRow() {
@@ -874,10 +863,7 @@ class _HomeTabState extends State<HomeTab> {
     final isComplete = aiProf != null && aiProf.isCompleted;
 
     if (!isComplete || _aiPicks.isEmpty) {
-      return Padding(
-        padding: const EdgeInsets.only(bottom: 22),
-        child: _tasteInviteCard(),
-      );
+      return const SizedBox.shrink();
     }
 
     return Padding(
@@ -905,72 +891,58 @@ class _HomeTabState extends State<HomeTab> {
   }
 
   Widget _tasteInviteCard() {
+    // Ubah warna ini untuk langsung mengganti warna kotak banner Home
+    const Color bannerColor = AppColors.greenDark;
+
     return GestureDetector(
       onTap: () => widget.onOpenProfile?.call(),
       child: Container(
         width: double.infinity,
-        padding: const EdgeInsets.all(20),
+        height: 168,
         decoration: BoxDecoration(
-          color: AppColors.greenDark,
-          borderRadius: BorderRadius.circular(24),
+          color: bannerColor,
+          borderRadius: BorderRadius.circular(26),
           boxShadow: [
             BoxShadow(
-              color: AppColors.greenDark.withValues(alpha: 0.25),
-              blurRadius: 14,
-              offset: const Offset(0, 6),
+              color: bannerColor.withValues(alpha: 0.28),
+              blurRadius: 16,
+              offset: const Offset(0, 8),
             ),
           ],
         ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            const Text(
-              'Ayo atur seleramu!',
-              style: TextStyle(
-                fontSize: 19,
-                fontWeight: FontWeight.w900,
-                color: Colors.white,
-                height: 1.15,
-              ),
-            ),
-            const SizedBox(height: 5),
-            Text(
-              'Atur preferensi rasa & budget di Profil agar rekomendasi lebih pas',
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                fontSize: 12,
-                color: Colors.white.withValues(alpha: 0.82),
-                height: 1.35,
-              ),
-            ),
-            const SizedBox(height: 14),
-            Container(
-              padding: const EdgeInsets.symmetric(
-                horizontal: 14,
-                vertical: 7,
-              ),
-              decoration: BoxDecoration(
-                color: AppColors.orange,
-                borderRadius: BorderRadius.circular(16),
-                boxShadow: [
-                  BoxShadow(
-                    color: AppColors.orange.withValues(alpha: 0.35),
-                    blurRadius: 6,
-                    offset: const Offset(0, 2),
-                  ),
-                ],
-              ),
-              child: const Text(
-                'Ke Profil →',
-                style: TextStyle(
-                  fontSize: 11.5,
-                  fontWeight: FontWeight.w800,
-                  color: Colors.white,
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(26),
+          child: Stack(
+            children: [
+              Positioned(
+                right: 10,
+                top: 8,
+                bottom: 4,
+                child: Image.asset(
+                  'assets/images/home_banner_food.png',
+                  fit: BoxFit.contain,
                 ),
               ),
-            ),
-          ],
+              const Padding(
+                padding: EdgeInsets.fromLTRB(24, 24, 150, 24),
+                child: Align(
+                  alignment: Alignment.topLeft,
+                  child: Text(
+                    'Ayo Atur\nSeleramu!',
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontSize: 24,
+                      fontWeight: FontWeight.w800,
+                      color: Colors.white,
+                      height: 1.18,
+                      letterSpacing: -0.3,
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );

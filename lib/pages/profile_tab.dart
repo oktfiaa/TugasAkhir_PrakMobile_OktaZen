@@ -863,12 +863,14 @@ class _ProfileTabState extends State<ProfileTab>
                       ],
                     ),
                     const SizedBox(height: 16),
+                    // Kartu Akun & Tombol Edit Profil
                     _accountCard(name, email),
                     if (widget.fromRegister) ...[
                       const SizedBox(height: 12),
                       _welcomeBanner(),
                     ],
                     const SizedBox(height: 14),
+                    // Kartu Atur Seleramu (Preferensi Kuliner)
                     _aiPersonaCard(),
                     const SizedBox(height: 18),
 
@@ -894,6 +896,7 @@ class _ProfileTabState extends State<ProfileTab>
                       ),
                     ]),
                     const SizedBox(height: 16),
+                    // Tombol Keluar Akun
                     _logoutButton(),
                     const SizedBox(height: 16),
                     Center(

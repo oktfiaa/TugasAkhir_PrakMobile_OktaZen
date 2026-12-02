@@ -440,6 +440,7 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
             style: TextStyle(fontSize: 13, color: AppColors.textMuted, height: 1.45),
           ),
           const SizedBox(height: 26),
+          // Input Email Pemulihan
           AppTextField(
             label: 'Alamat Email',
             hint: 'nama@gmail.com',
@@ -451,12 +452,14 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
             onFieldSubmitted: (_) => _sendRecoveryEmail(),
           ),
           const SizedBox(height: 22),
+          // Tombol Kirim Kode Verifikasi
           PrimaryButton(
             label: 'Kirim Kode Verifikasi',
             loading: _isLoading,
             onPressed: _sendRecoveryEmail,
           ),
           const SizedBox(height: 16),
+          // Tombol Kembali ke Halaman Masuk
           TextButton(
             onPressed: _handleBack,
             child: const Text(
@@ -625,6 +628,7 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
           const SizedBox(height: 24),
           PrimaryButton(label: 'Simpan Kata Sandi', loading: _isLoading, onPressed: _saveNewPassword),
           const SizedBox(height: 14),
+          // Tombol Kembali ke Halaman Masuk
           TextButton(
             onPressed: _handleBack,
             child: const Text('Batal & Kembali',

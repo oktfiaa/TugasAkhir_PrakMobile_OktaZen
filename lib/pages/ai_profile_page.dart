@@ -291,6 +291,7 @@ class _AiProfilePageState extends State<AiProfilePage> {
               child: ListView(
                 padding: const EdgeInsets.fromLTRB(20, 12, 20, 32),
                 children: [
+                  // Pilihan Pekerjaan
                   _fieldLabel('Pekerjaan / Aktivitas'),
                   DropdownButtonFormField<String>(
                     initialValue: _occupations.contains(_occupation) ? _occupation : null,
@@ -303,6 +304,7 @@ class _AiProfilePageState extends State<AiProfilePage> {
                   ),
                   const SizedBox(height: 16),
 
+                  // Input Area / Domisili (otomatis dari GPS)
                   _fieldLabel('Area / Domisili'),
                   TextFormField(
                     controller: _addressCtrl,
@@ -310,6 +312,7 @@ class _AiProfilePageState extends State<AiProfilePage> {
                   ),
                   const SizedBox(height: 16),
 
+                  // Pilihan Budget Makan
                   _fieldLabel('Budget Sekali Makan *'),
                   DropdownButtonFormField<String>(
                     initialValue: _budgetOptions.contains(_mealBudget) ? _mealBudget : null,
@@ -323,14 +326,17 @@ class _AiProfilePageState extends State<AiProfilePage> {
                   ),
                   const SizedBox(height: 16),
 
+                  // Pilihan Rasa Kesukaan
                   _fieldLabel('Rasa Kesukaan *'),
                   _chipGroup(options: _tasteOptions, selectedList: _favoriteTastes),
                   const SizedBox(height: 16),
 
+                  // Pilihan Tipe Tempat Favorit
                   _fieldLabel('Tipe Tempat Favorit'),
                   _chipGroup(options: _placeTypeOptions, selectedList: _preferredPlaces),
                   const SizedBox(height: 16),
 
+                  // Pilihan Preferensi Diet
                   _fieldLabel('Preferensi Diet'),
                   DropdownButtonFormField<String>(
                     initialValue: _dietOptions.contains(_dietaryPreference)
@@ -347,6 +353,7 @@ class _AiProfilePageState extends State<AiProfilePage> {
                   ),
                   const SizedBox(height: 28),
 
+                  // Tombol Simpan Preferensi
                   SizedBox(
                     height: 48,
                     child: ElevatedButton(
@@ -379,6 +386,7 @@ class _AiProfilePageState extends State<AiProfilePage> {
                   ),
                   if (_hasSavedProfile) ...[
                     const SizedBox(height: 12),
+                    // Tombol Hapus Personalisasi
                     SizedBox(
                       height: 46,
                       child: OutlinedButton(

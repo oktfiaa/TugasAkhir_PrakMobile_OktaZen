@@ -1,15 +1,10 @@
 import 'package:flutter/material.dart';
 
-/// Palet warna resmi FOODIE (PRO EDITION - PRAKTIKUM MOBILE)
-///
-/// CATATAN UNTUK DEMO PRAKTIKUM:
-/// Warna telah dipisahkan per fitur / per halaman di bawah ini agar saat
-/// penguji / asisten meminta pergantian warna (misal: warna tombol Login diubah,
-/// warna background Home diubah, dll.), Anda cukup mengubah variabel di kelas halaman terkait.
+
 class AppColors {
   AppColors._();
 
-  // ─── PALET DASAR UTAMA (HEX) ───
+  //Pallet dasar utama
   static const Color charcoal = Color(0xFF252D30); // Hitam arang elegan
   static const Color slateBlue = Color(0xFF607783); // Abu kebiruan (sub-judul & teks sekunder)
   static const Color saffron = Color(0xFFF5BD50); // Kuning emas (bintang, aksen)
@@ -18,7 +13,7 @@ class AppColors {
   static const Color cream = Color(0xFFFFF7E8); // Krem lembut
   static const Color sageGreen = Color(0xFF3B6E47); // Hijau (sukses, buka)
 
-  // ─── ALIAS GLOBAL (Agar kompatibel dengan seluruh widget lama) ───
+  //Alias global
   static const Color primary = charcoal;
   static const Color secondary = slateBlue;
   static const Color orange = paprika;
@@ -44,9 +39,7 @@ class AppColors {
       c.withValues(alpha: opacity.clamp(0.0, 1.0));
 }
 
-// =============================================================================
-// 1. WARNA HALAMAN LOGIN (lib/pages/login.dart)
-// =============================================================================
+//WARNA HALAMAN LOGIN (lib/pages/login.dart)
 class LoginColors {
   LoginColors._();
 
@@ -72,9 +65,7 @@ class LoginColors {
   static const Color accent = AppColors.paprika;
 }
 
-// =============================================================================
 // 2. WARNA HALAMAN REGISTRASI & VERIFIKASI (lib/pages/register.dart & verify_email.dart)
-// =============================================================================
 class RegisterColors {
   RegisterColors._();
 
@@ -98,9 +89,7 @@ class RegisterColors {
   static const Color otpBadge = AppColors.cream;
 }
 
-// =============================================================================
-// 3. WARNA HALAMAN HOME (lib/pages/home_tab.dart)
-// =============================================================================
+// WARNA HALAMAN HOME (lib/pages/home_tab.dart)
 class HomeColors {
   HomeColors._();
 
@@ -126,9 +115,7 @@ class HomeColors {
   static const Color distanceText = AppColors.paprika;
 }
 
-// =============================================================================
-// 4. WARNA HALAMAN EXPLORE (lib/pages/explore_tab.dart)
-// =============================================================================
+// WARNA HALAMAN EXPLORE (lib/pages/explore_tab.dart)
 class ExploreColors {
   ExploreColors._();
 
@@ -152,9 +139,7 @@ class ExploreColors {
   static const Color priceTag = AppColors.sageGreen;
 }
 
-// =============================================================================
-// 5. WARNA HALAMAN FAVORIT (lib/pages/favorites_page.dart)
-// =============================================================================
+//WARNA HALAMAN FAVORIT (lib/pages/favorites_page.dart)
 class FavoritesColors {
   FavoritesColors._();
 
@@ -175,9 +160,7 @@ class FavoritesColors {
   static const Color removeButton = AppColors.tomato;
 }
 
-// =============================================================================
-// 6. WARNA HALAMAN PROFIL (lib/pages/profile_tab.dart)
-// =============================================================================
+// WARNA HALAMAN PROFIL (lib/pages/profile_tab.dart)
 class ProfileColors {
   ProfileColors._();
 
@@ -201,9 +184,7 @@ class ProfileColors {
   static const Color logoutButton = AppColors.tomato;
 }
 
-// =============================================================================
-// 7. WARNA HALAMAN SARAN & KESAN (lib/pages/saran_kesan_page.dart)
-// =============================================================================
+// WARNA HALAMAN SARAN & KESAN (lib/pages/saran_kesan_page.dart)
 class SaranKesanColors {
   SaranKesanColors._();
 
