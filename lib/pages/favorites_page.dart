@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 
 import '../models/restaurant.dart';
 import '../props/app_colors.dart';
@@ -9,6 +10,47 @@ import '../services/supabase_service.dart';
 import '../widgets/auth_widgets.dart';
 import '../widgets/restaurant_image.dart';
 import 'detail_page.dart';
+
+/// Controller GetX untuk mengelola daftar restoran favorit secara reaktif (.obs)
+class FavoritesController extends GetxController {
+  final favorites = <Restaurant>[].obs;
+  final isLoading = true.obs;
+  final errorMessage = RxnString();
+  StreamSubscription<Set<String>>? _favSub;
+
+  @override
+  void onInit() {
+    super.onInit();
+    loadFavorites();
+    _favSub = SupabaseService.instance.favoritesStream.listen((_) {
+      loadFavorites();
+    });
+  }
+
+  @override
+  void onClose() {
+    _favSub?.cancel();
+    super.onClose();
+  }
+
+  Future<void> loadFavorites() async {
+    isLoading.value = true;
+    errorMessage.value = null;
+    try {
+      final list = await SupabaseService.instance.getFavoriteRestaurants();
+      favorites.assignAll(list);
+    } catch (e) {
+      errorMessage.value = e.toString();
+    } finally {
+      isLoading.value = false;
+    }
+  }
+
+  Future<void> removeFavorite(Restaurant r) async {
+    await SupabaseService.instance.toggleFavorite(r.id);
+    favorites.removeWhere((item) => item.id == r.id);
+  }
+}
 
 class FavoritesPage extends StatefulWidget {
   final bool isTab;
@@ -20,47 +62,11 @@ class FavoritesPage extends StatefulWidget {
 }
 
 class _FavoritesPageState extends State<FavoritesPage> {
-  List<Restaurant>? _favorites;
-  bool _favLoading = true;
-  String? _favError;
-  StreamSubscription<Set<String>>? _favSub;
-
-  @override
-  void initState() {
-    super.initState();
-    _loadFavorites();
-    _favSub = SupabaseService.instance.favoritesStream.listen((_) {
-      if (mounted) _loadFavorites();
-    });
-  }
-
-  @override
-  void dispose() {
-    _favSub?.cancel();
-    super.dispose();
-  }
-
-  Future<void> _loadFavorites() async {
-    setState(() {
-      _favLoading = true;
-      _favError = null;
-    });
-    try {
-      final list = await SupabaseService.instance.getFavoriteRestaurants();
-      if (mounted) setState(() => _favorites = list);
-    } catch (e) {
-      if (mounted) setState(() => _favError = e.toString());
-    } finally {
-      if (mounted) setState(() => _favLoading = false);
-    }
-  }
+  final FavoritesController _ctrl = Get.put(FavoritesController());
 
   Future<void> _removeFavorite(Restaurant r) async {
-    await SupabaseService.instance.toggleFavorite(r.id);
+    await _ctrl.removeFavorite(r);
     if (!mounted) return;
-    setState(() {
-      _favorites?.removeWhere((item) => item.id == r.id);
-    });
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text('${r.name} dihapus dari favorit'),
@@ -146,39 +152,41 @@ class _FavoritesPageState extends State<FavoritesPage> {
     );
   }
 
-  // Daftar Restoran Favorit
+  // Daftar Restoran Favorit (Reaktif dengan GetX Obx)
   Widget _favoritesTab() {
-    if (_favLoading) {
-      return const Center(
-        child: CircularProgressIndicator(color: AppColors.orange),
+    return Obx(() {
+      if (_ctrl.isLoading.value) {
+        return const Center(
+          child: CircularProgressIndicator(color: AppColors.orange),
+        );
+      }
+      if (_ctrl.errorMessage.value != null) {
+        return _errorState(_ctrl.errorMessage.value!, _ctrl.loadFavorites);
+      }
+      if (_ctrl.favorites.isEmpty) {
+        return _emptyState(
+          Icons.favorite_border,
+          'Belum ada restoran favorit',
+          'Jelajahi kuliner dan ketuk ikon hati untuk menyimpannya di sini.',
+        );
+      }
+      return RefreshIndicator(
+        onRefresh: _ctrl.loadFavorites,
+        color: AppColors.orange,
+        child: ListView.builder(
+          padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+          itemCount: _ctrl.favorites.length,
+          itemBuilder: (_, i) {
+            final r = _ctrl.favorites[i];
+            return _FavoriteCardItem(
+              restaurant: r,
+              onTap: () => _openDetail(r),
+              onRemove: () => _removeFavorite(r),
+            );
+          },
+        ),
       );
-    }
-    if (_favError != null) {
-      return _errorState(_favError!, _loadFavorites);
-    }
-    if (_favorites == null || _favorites!.isEmpty) {
-      return _emptyState(
-        Icons.favorite_border,
-        'Belum ada restoran favorit',
-        'Jelajahi kuliner dan ketuk ikon hati untuk menyimpannya di sini.',
-      );
-    }
-    return RefreshIndicator(
-      onRefresh: _loadFavorites,
-      color: AppColors.orange,
-      child: ListView.builder(
-        padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
-        itemCount: _favorites!.length,
-        itemBuilder: (_, i) {
-          final r = _favorites![i];
-          return _FavoriteCardItem(
-            restaurant: r,
-            onTap: () => _openDetail(r),
-            onRemove: () => _removeFavorite(r),
-          );
-        },
-      ),
-    );
+    });
   }
 
   Widget _emptyState(IconData icon, String title, String subtitle) {
